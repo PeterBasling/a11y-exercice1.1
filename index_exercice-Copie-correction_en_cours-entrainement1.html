@@ -3,7 +3,7 @@
 <html lang="fr">
 
 <head>
-    <title>Le Thé</title>
+    <title>correctif en cours</title>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Open+Sans:300,400">  <!-- Google web font "Open Sans" -->
@@ -13,46 +13,58 @@
 
 <body>
 <div id="wrapper" tabindex="-1">
-    <div class="tm-header">
+    <!-- Exercice 1 : La zone de navigation par lien d'accès rapide est implémentée dans un élément <nav>, affecté du rôle "navigation".
+                Lorsque plusieurs zones de navigation existent dans la page, il est préférable de les distinguer en les nommant au moyen d'une propriété aria-label. -->
+    <nav role="navigation" aria-label="Accès rapide">
+        <!-- Exercice 1 : Le lien d'accès rapide est implémenté en haut de page. Il pointe vers la zone de contenu principal, généralement le <main>.
+                    Il peut être masqué par défaut et n'apparaitre qu'à la prise de focus.
+                -->
+        <a href="#main" class="skiplink">Contenu principal</a>
+    </nav>
+    <!-- Exercice 1 : La zone d'en-tête est implémentée dans un élément <header>, affecté du rôle "banner" -->
+    <header role="banner" class="tm-header">
         <div class="container-fluid">
             <div class="tm-header-inner">
                 <a href="#" class="tm-site-name" title="Accueil">
                     <img src="img/logo-le-the.png" alt="Logo du site" width="60">
                     <span class="tm-site-name-text">Le Thé</span>
                 </a>
-
-                <div class="navbar" id="navbar">
+                <!-- Exercice 1 : La zone de navigation principale est implémentée dans un élément <nav>, affecté du rôle "navigation".
+                            Elle contient le bouton qui permet de contrôler l'affichage du menu pour les fenêtres de taille réduite. -->
+                <nav class="navbar" id="navbar" role="navigation" aria-label="navigation principale">
                     <button id="toggle-menu" class="navbar-toggler" aria-expanded="false" aria-controls="tm-navbar">
                         <span aria-hidden="true">&#9776;</span>
                         <span style="display: none;">Menu</span>
                     </button>
 
                     <div class="navbar-menu" id="tm-navbar">
-                        <div class="nav-list">
-                                    <span class="nav-item active">
-                                        <a href="#" class="nav-link">Accueil</a>
-                                    </span>
-                            <span class="nav-item">
-                                        <a href="#" class="nav-link">Thé vert</a>
-                                    </span>
-                            <span class="nav-item">
-                                        <a href="#" class="nav-link">Thé noir</a>
-                                    </span>
-                            <span class="nav-item">
-                                        <a href="#" class="nav-link">Thé blanc</a>
-                                    </span>
-                            <span class="nav-item">
-                                        <a href="#" class="nav-link">Autres thés</a>
-                                    </span>
-                        </div>
+                        <!-- Exercice 2 : Les liens du menu de navigation sont structurés au moyen d'une liste -->
+                        <ul class="nav-list">
+                            <li class="nav-item active">
+                                <a href="#" class="nav-link">Accueil</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="#" class="nav-link">Thé vert</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="#" class="nav-link">Thé noir</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="#" class="nav-link">Thé blanc</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="#" class="nav-link">Autres thés</a>
+                            </li>
+                        </ul>
                     </div>
-                </div>
+                </nav>
             </div>
         </div>
         <div class="underbanner">
             <div class="container-fluid">
                 <div class="underbanner-inner">
-                    <div class="search-form">
+                    <!-- Exercice 1 : La zone de recherche est affectée du rôle "search". -->
+                    <div role="search" class="search-form">
                         <form method="POST">
                             <input type="text" class="search-field" placeholder="Rechercher sur le site">
                             <input type="submit" value="" class="search-btn" title="Lancer la recherche">
@@ -81,8 +93,13 @@
         <div class="tm-banner-img-container"></div>
 
 
-    </div>
-    <div id="main" tabindex="-1" class="tm-main">
+    </header>
+
+    <!-- Exercice 1 : La zone de contenu principal est implémentée dans un élément <main>, affecté du rôle "main".
+                C'est cet élément qui est la cible du lien d'accès rapide.
+                Un attribut tabindex="-1" permet de synchroniser la reprise du focus avec la tabulation pour certains navigateur.
+            -->
+    <main role="main" id="main" tabindex="-1" class="tm-main">
         <div class="container-fluid">
             <div class="row">
                 <div class="print-btn" id="print" title="Imprimer la page">
@@ -91,7 +108,8 @@
             </div>
             <div class="row">
                 <div class="intro col-xs-12 col-sm-12 col-md-12 col-lg-12">
-                    <p class="tm-title">Découvrez les saveurs du thé</p>
+                    <!-- Exercice 2 : Ce texte est un titre de niveau 1 -->
+                    <h1 class="tm-title">Découvrez les saveurs du thé</h1>
                     <p class="tm-subtitle">Le thé est la boisson la plus bue au monde après l'eau.
                         Consommée depuis des milliers d'années, la plante dont elle est issue est peu connue. Découvrez les méthodes de production qui donnent au thé ses différentes couleurs.</p>
                 </div>
@@ -106,11 +124,12 @@
                         ou thé sombre (maturation longue).</p>
                     <p>Une fois les feuilles de thé préparées, des additifs peuvent être utilisés pour parfumer le thé avant son infusion.</p>
                     <p>Quelques thés parfumés célèbres : </p>
-                    <p>
-                        • thé au jasmin (thé vert)<br>
-                        • thé à la menthe (thé vert, en général du <span lang="en">Gunpowder</span>)<br>
-                        • <span lang="en">Earl Grey</span> (thé noir parfumé à l'essence de bergamote)
-                    </p>
+                    <!-- Exercice 2 : Cette liste est structurés au moyen d'élément <ul> et <li> et non au moyen de caractères "•" et de <br> -->
+                    <ul>
+                        <li>thé au jasmin (thé vert)</li>
+                        <li>thé à la menthe (thé vert, en général du <span lang="en">Gunpowder</span>)</li>
+                        <li><span lang="en">Earl Grey</span> (thé noir parfumé à l'essence de bergamote)</li>
+                    </ul>
                 </div>
 
                 <div class="col-xs-12 col-sm-12 col-md-6 col-lg-6 col-xl-6">
@@ -140,10 +159,12 @@
                     <a href="#">Lire la suite</a>
                 </div>
                 <div class="col-xs-12 col-sm-12 col-md-4 col-lg-3 col-xl-3 tm-2-rows-sm-down-2">
-                    <div class="img-block">
+                    <!-- Exercice 2 : L'image légendée est implémentée dans un élément <figure>, et sa légende dans un élément <figcaption>.
+                    Les propriétés role et aria-label assurent la bonne restitution par toutes les technologies d'assistance. -->
+                    <figure class="img-block" role="figure" aria-label="Photo 1 : Camellia sinensis var. assamica cultivé dans le jardin botanique d'Auckland.">
                         <img src="./img/theier.jpg" alt="Photo 1">
-                        <p class="img-block-text">Photo 1 : Camellia sinensis var. assamica cultivé dans le jardin botanique d'Auckland.</p>
-                    </div>
+                        <figcaption class="img-block-text">Photo 1 : Camellia sinensis var. assamica cultivé dans le jardin botanique d'Auckland.</figcaption>
+                    </figure>
                 </div>
             </div>
 
@@ -161,80 +182,83 @@
 
                 <div class="col-xs-12 col-sm-12 col-md-6 col-lg-6 col-xl-6">
                     <div class="table-wrapper">
-                        <b>Production des 10 principaux pays producteurs en 2017</b>
                         <table class="production-table">
+                            <!-- Exercice 2 : Le titre du tableau est implémenté dans un élément <caption>. -->
+                            <caption>Production des 10 principaux pays producteurs en 2017</caption>
                             <tr>
-                                <td>Pays</td>
-                                <td>Continent</td>
-                                <td>Production<br>(en tonnes)</td>
-                                <td>Superficie<br>(en hectares)</td>
-                                <td>Rendement<br>(en hg/hectare)</td>
+                                <!-- Exercice 2 : Les en-têtes de colonnes sont implémentées dans des éléments <th>, affectés de l'attribut scope="col" -->
+                                <th scope="col">Pays</th>
+                                <th scope="col">Continent</th>
+                                <th scope="col">Production<br>(en tonnes)</th>
+                                <th scope="col">Superficie<br>(en hectares)</th>
+                                <th scope="col">Rendement<br>(en hg/hectare)</th>
                             </tr>
                             <tr>
-                                <td>Chine (Taiwan inclus)</td>
+                                <!-- Exercice 2 : Les en-têtes de lignes sont implémentées dans des éléments <th>, affectés de l'attribut scope="row" -->
+                                <th scope="row">Chine (Taiwan inclus)</th>
                                 <td>Asie</td>
                                 <td>2&nbsp;473&nbsp;443</td>
                                 <td>2&nbsp;224&nbsp;261</td>
                                 <td>11&nbsp;120</td>
                             </tr>
                             <tr>
-                                <td>Inde</td>
+                                <th scope="row">Inde</th>
                                 <td>Asie</td>
                                 <td>1&nbsp;325&nbsp;050</td>
                                 <td>621&nbsp;610</td>
                                 <td>21&nbsp;316</td>
                             </tr>
                             <tr>
-                                <td>Kenya</td>
+                                <th scope="row">Kenya</th>
                                 <td>Afrique</td>
                                 <td>439&nbsp;857</td>
                                 <td>218&nbsp;538</td>
                                 <td>20&nbsp;127</td>
                             </tr>
                             <tr>
-                                <td>Sri Lanka</td>
+                                <th scope="row">Sri Lanka</th>
                                 <td>Asie</td>
                                 <td>349&nbsp;699</td>
                                 <td>233&nbsp;909</td>
                                 <td>14&nbsp;950</td>
                             </tr>
                             <tr>
-                                <td>Viet Nam</td>
+                                <th scope="row">Viet Nam</th>
                                 <td>Asie</td>
                                 <td>260&nbsp;000</td>
                                 <td>123&nbsp;188</td>
                                 <td>21&nbsp;105</td>
                             </tr>
                             <tr>
-                                <td>Turquie</td>
+                                <th scope="row">Turquie</th>
                                 <td>Asie</td>
                                 <td>234&nbsp;000</td>
                                 <td>82&nbsp;108</td>
                                 <td>28&nbsp;499</td>
                             </tr>
                             <tr>
-                                <td>Indonésie</td>
+                                <th scope="row">Indonésie</th>
                                 <td>Asie</td>
                                 <td>139&nbsp;362</td>
                                 <td>113&nbsp;692</td>
                                 <td>12&nbsp;257</td>
                             </tr>
                             <tr>
-                                <td>Myanmar</td>
+                                <th scope="row">Myanmar</th>
                                 <td>Asie</td>
                                 <td>104&nbsp;743</td>
                                 <td>88&nbsp;806</td>
                                 <td>11&nbsp;794</td>
                             </tr>
                             <tr>
-                                <td>Iran</td>
+                                <th scope="row">Iran</th>
                                 <td>Asie</td>
                                 <td>100&nbsp;580</td>
                                 <td>15&nbsp;848</td>
                                 <td>63&nbsp;465</td>
                             </tr>
                             <tr>
-                                <td>Bangladesh</td>
+                                <th scope="row">Bangladesh</th>
                                 <td>Asie</td>
                                 <td>81&nbsp;850</td>
                                 <td>53&nbsp;856</td>
@@ -246,11 +270,15 @@
             </div>
         </div>
     </div>
-    <div class="tm-footer">
+
+    <!-- Exercice 1 : La zone de pied de page est implémentée dans un élément <footer>, affecté du rôle "contentinfo". -->
+    <footer role="contentinfo" class="tm-footer">
         <div class="container-fluid">
             <div class="row">
                 <div class="col-xs-12 col-sm-12 col-md-12 col-lg-6 col-xl-6 tm-footer-form">
-                    <h3 class="tm-gold-text tm-form-title">Recevez notre catalogue</h3>
+                    <!-- Exercice 2 : Dans la hiérarchie de l'information, tous les titres du footer sont de même niveau.
+                                Ils sont de niveau 2 et non de niveau 3 car ils ne sont pas desendants du titre de niveau 2 précédent : "Production" -->
+                    <h2 class="tm-gold-text tm-form-title">Recevez notre catalogue</h2>
                     <div id="form-catalogue-wrapper">
                         <p class="tm-form-description">Découvrez notre gamme de thés en demandant notre catalogue qui arrivera directement dans votre boîte aux lettres.</p>
 
@@ -331,7 +359,7 @@
                 <div class="col-xs-12 col-sm-12 col-md-12 col-lg-6 col-xl-6 tm-footer-links">
                     <div class="row tm-footer-links-row">
                         <div class="col-xs-12 col-sm-12 col-md-6 col-lg-6 col-xl-6">
-                            <h3 class="tm-gold-text tm-title">Retrouvez-nous sur notre boutique en ligne</h3>
+                            <h2 class="tm-gold-text tm-title">Retrouvez-nous sur notre boutique en ligne</h2>
                             <ul class="links-list">
                                 <li><a href="#" class="tm-text-link">Nos thés verts</a></li>
                                 <li><a href="#" class="tm-text-link">Nos thés noirs</a></li>
@@ -343,7 +371,7 @@
                         </div>
 
                         <div class="col-xs-12 col-sm-12 col-md-6 col-lg-6 col-xl-6">
-                            <h3 class="tm-gold-text tm-title">Liens utiles</h3>
+                            <h2 class="tm-gold-text tm-title">Liens utiles</h2>
                             <ul class="links-list">
                                 <li><a href="#" class="tm-text-link">Accessibilité: totalement conforme</a></li>
                                 <li><a href="#" class="tm-text-link">Aide et contact</a></li>
@@ -356,7 +384,7 @@
                     </div>
                     <div class="row">
                         <div class="col-xs-12 col-sm-12 col-md-6 col-lg-6 col-xl-6">
-                            <h3 class="tm-gold-text tm-title">Retrouvez-nous sur les réseaux sociaux</h3>
+                            <h2 class="tm-gold-text tm-title">Retrouvez-nous sur les réseaux sociaux</h2>
                             <ul class="links-list social-links">
                                 <li><a href="#" class="social-link-fb"><i title="Facebook"></i></a></li>
                                 <li><a href="#" class="social-link-tw"><i title="Twitter"></i></a></li>
@@ -364,7 +392,7 @@
                             </ul>
                         </div>
                         <div class="col-xs-12 col-sm-12 col-md-6 col-lg-6 col-xl-6">
-                            <h3 class="tm-gold-text tm-title">Visitez notre salon de thé</h3>
+                            <h2 class="tm-gold-text tm-title">Visitez notre salon de thé</h2>
                             <p>14 Rue du camphrier<br>
                                 76000 Rouen</p>
                             <img src="img/salon.jpg">
@@ -385,7 +413,7 @@
                 </div>
             </div>
         </div>
-    </div>
+    </footer>
 
     <div id="cookies" class="cookies">
         <p>Nous utilisons des cookies pour vous garantir la meilleure expérience sur notre site.</p>
