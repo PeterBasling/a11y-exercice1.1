@@ -118,7 +118,7 @@ function toggleEmail() {
 }
 
 /********** Formulaire : Gestion des messages d'erreur  **********/
-const formCtn = document.getElementById('form-catalogue-wrapper');
+const formCtn = document.getElementById('form-catalogue');
 const btnForm = document.getElementById('form-submit');
 
 btnForm.addEventListener('click', verifyRequiredFields);
@@ -155,7 +155,7 @@ function verifyRequiredFields(event) {
         sendForm();
     }
     else {
-        // Don't send form
+        // ( Exercice 9 :) Déplace le focus sur le premier champ en erreur
         errorFields[0].querySelector('.form-control').focus();
     }
 }
@@ -179,6 +179,7 @@ function sendForm() {
     var successText = document.createTextNode('Votre demande a bien été reçue. Vous recevrez notre catalogue très prochainement.');
     successCtn.appendChild(successText);
     successCtn.classList.add('form-catalogue-success');
+    // ( Exercice 9 :) Pour que la reprise de focus sur le message de succès puisse être fait, on ajoute la propriété tabindex="-1"
     successCtn.setAttribute('tabindex', '-1');
     formCatalog.parentElement.insertBefore(successCtn, formCatalog);
     successCtn.focus();
