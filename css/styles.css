@@ -3,6 +3,7 @@
 	box-sizing: border-box;
 }
 
+/* Masque un contenu tout en le laissant à disposition des lecteurs d'écran grâce à un positionnement en dehors de la zone d'affichage. */
 .sr-only,
 .skiplink:not(:focus) {
 	position: fixed;
@@ -56,26 +57,24 @@ img {
 	border: 0;
 }
 
-h1, h2, h3, h4, h5, h6,
-.h1, .h2, .h3, .h4, .h5, .h6 {
+h1, h2, h3, h4, h5, h6 {
 	font-family: inherit;
 	font-weight: 500;
 	line-height: 1.1;
 	margin-top: 0;
 }
 
-h1, h2,
-.h1, .h2 {
+h1, h2 {
 	color: #546a2a;
 }
 
-h1, .h1 { font-size: 2rem; }
+h1 { font-size: 2rem; }
 
-h2, .h2 { font-size: 1.825rem; }
+h2 { font-size: 1.825rem; }
 
-h3, .h3 { font-size: 1.5rem; }
+h3 { font-size: 1.5rem; }
 
-h4, .h4 { 
+h4 {
 	font-size: 1.4rem;
 	line-height: 1.6;
 }
@@ -192,7 +191,7 @@ caption {
 	align-items: center;
 	justify-content: center;
 	text-align: center;
-	color: #c6c6c6;	
+	color: #c6c6c6;
 	border-radius: .25rem;
 	background: rgba(0, 0, 0, .9);
 	opacity: 0;
@@ -244,7 +243,7 @@ caption {
 	margin: 10px 0 0 10px;
 }
 
-.navbar { 
+.navbar {
 	position: static;
 	padding: .5rem 1rem;
 	font-size: 1.2rem;
@@ -260,7 +259,7 @@ caption {
 	font-size: 1.25rem;
 	line-height: 1;
 	color: #b98931;
-	background: white;	
+	background: white;
 }
 
 .nav-list {
@@ -273,7 +272,6 @@ caption {
 .nav-list .nav-item {
 	display: block;
 	border-bottom: 1px solid #fff;
-	text-align: center;
 }
 
 .nav-list .nav-link {
@@ -290,6 +288,7 @@ caption {
 }
 
 .nav-item.active .nav-link {
+	text-decoration: underline;
 	color: #ebc57e;
 }
 
@@ -330,9 +329,8 @@ caption {
 	border-radius: 1rem;
 	width: 1.625rem;
 	height: 1.625rem;
-	background: rgb(63, 79, 31) url('../img/icon-search.png') no-repeat center center;
+	background: rgba(84, 106, 42, .3) url('../img/icon-search.png') no-repeat center center;
 	background-size: 1rem;
-	background-color: white;
 }
 
 .account-nav {
@@ -340,12 +338,11 @@ caption {
 	padding: 0.5rem 0;
 }
 
-.account-btn, .account-btn:hover {
+.account-btn {
 	border: none;
 	border-radius: 1rem;
 	color: #fff;
 	background: none;
-	cursor: pointer;
 }
 
 .account-btn svg {
@@ -362,6 +359,7 @@ caption {
 	padding: 0.75rem 1.5rem;
 	list-style: none;
 	background: #fff;
+	display: none;
 }
 
 .account-menu li {
@@ -378,7 +376,7 @@ caption {
 	padding-bottom: 3rem;
 }
 
-.tm-banner-img-container { 
+.tm-banner-img-container {
 	background-image: url('../img/banner.jpg');
 	background-size: cover;
 	background-position: center;
@@ -393,9 +391,6 @@ caption {
 .tm-title {
 	margin-bottom: 1rem;
 	line-height: 1.4;
-	font-size: 2rem;
-	font-weight: 500;
-	color: #546a2a;
 }
 
 .tm-subtitle {
@@ -485,6 +480,7 @@ body.dialogOpen:after {
 	padding: 10px 30px;
 }
 
+/* Exercice 5 : pas d'annulation de l'outline sur les boutons */
 .tm-btn:hover,
 .tm-btn:focus {
 	background-color: #906E09;
@@ -497,7 +493,6 @@ body.dialogOpen:after {
 	background-image: url('../img/classic-pattern-bg.png');
 	font-size: 1rem;
 	padding-top: 40px;
-	background-color: black;
 }
 
 .tm-footer-link {
@@ -519,8 +514,8 @@ body.dialogOpen:after {
 }
 
 .tm-copyright-text,
-.tm-wiki-text { 
-	color: #999999; 
+.tm-wiki-text {
+	color: #999999;
 	margin-bottom: 0;
 }
 
@@ -599,8 +594,8 @@ label, .form-label {
 	border-bottom: 1px solid #CCCCCC;
 }
 
-.new .new-deported {
-position: absolute;
+.tm-text-link .new {
+    position: absolute;
 	display: inline-block;
     padding: .125rem;
     line-height: .75rem;
@@ -663,12 +658,18 @@ position: absolute;
 	padding: 0;
 }
 
+/* MEDIA QUERIES */
+/* La page est traitée en mobile first :  par défaut, on garde l'état de positionnement natif des blocs de contenu, ils sont donc présentés les uns en dessous des autres.
+Pour adapter la présentation aux écrans desktop (large), des media queries sont utilisées. Certains contenus sont alors positionnés les uns à côté des autres au moyen de propriétés Flex.
+ */
+
 @media (max-width: 1199px) {
 	.navbar-menu {
+		/* Exercice 7 : Ordre de tabulation : le sous-menu est caché au moyen de la propriété display et non top */
+		display: none;
 		position: absolute;
 		left: 0;
 		right: 0;
-		top: -100%;
 		z-index: 100;
 		margin-top: 1.5rem;
 	}
@@ -696,7 +697,7 @@ position: absolute;
 	}
 
 	.tm-subtitle { margin-bottom: 40px; }
-	
+
 	#tmNavbar .navbar-nav .nav-link { padding: 10px 25px; }
 
 	.media { max-width: 240px; }
@@ -714,11 +715,11 @@ position: absolute;
 	    padding-bottom: 60px;
 	}
 
-	.tm-2-col-left, .tm-2-col-right { 
+	.tm-2-col-left, .tm-2-col-right {
 		margin: 0 auto;
-		max-width: 660px; 
+		max-width: 660px;
 	}
-	
+
 	.tm-margin-t-big { margin-top: 30px; }
 	.media { max-width: 100%; }
 	.media-left {
@@ -740,18 +741,18 @@ position: absolute;
 	.tm-2-rows-md-down-1 {
 		-webkit-order: 1;
 		    -ms-flex-order: 1;
-		        order: 1;		
+		        order: 1;
 	}
 	.tm-2-rows-md-down-2 {
 		-webkit-order: 2;
 		    -ms-flex-order: 2;
 		        order: 2;
 		margin-bottom: 0;
-		margin-top: 30px;		
+		margin-top: 30px;
 	}
 
-	.tm-contact-right { 
-		padding-left: 15px; 
+	.tm-contact-right {
+		padding-left: 15px;
 		padding-top: 40px;
 	}
 }
@@ -773,13 +774,13 @@ position: absolute;
 	#tmNavbar .navbar-nav .nav-item { float: none; }
 	#tmNavbar .navbar-nav .nav-link { padding: 10px 35px; }
 	#tmNavbar {
-		background: white; 
+		background: white;
 		border-radius: 6px;
 	}
 	#tmNavbar .navbar-nav .nav-item+.nav-item { margin-left: 0; }
-	
+
 	.tm-content-box { margin-bottom: 50px; }
-	
+
 	.tm-2-col-left {
 		padding-right: 0;
 		max-width: 660px;
@@ -787,7 +788,7 @@ position: absolute;
 
 	.tm-2-col-right { padding-left: 0; }
 	.tm-margin-b-40 { margin-bottom: 25px; }
-	
+
 	.tm-copyright-text { padding-top: 0; }
 	.tm-gray-bg { padding: 20px 20px 10px; }
 	.tm-footer { padding-bottom: 15px; }
@@ -804,14 +805,14 @@ position: absolute;
 	.tm-2-rows-sm-down-1 {
 		-webkit-order: 1;
 		    -ms-flex-order: 1;
-		        order: 1;		
+		        order: 1;
 	}
 	.tm-2-rows-sm-down-2 {
 		-webkit-order: 2;
 		    -ms-flex-order: 2;
 		        order: 2;
 		margin-bottom: 0;
-		margin-top: 30px;		
+		margin-top: 30px;
 	}
 
 	.tm-sm-m-b { margin-bottom: 20px; }
@@ -853,7 +854,7 @@ position: absolute;
 		display: block;
 		margin-bottom: 20px;
 	}
-		
+
 	.tm-section {
 		padding-top: 10%;
 		padding-bottom: 10%;
@@ -887,11 +888,11 @@ position: absolute;
 		font-size: 1.125rem;
 	}
 
-	h1, .h1, .tm-title { font-size: 2.5rem; }
+	h1 { font-size: 2.5rem; }
 
-	h2, .h2, .tm-main .tm-title { font-size: 2.2rem; }
+	h2 { font-size: 2.2rem; }
 
-	h3, .h3 { font-size: 1.65rem; }
+	h3 { font-size: 1.65rem; }
 
 	.tm-main {
 		padding-top: 4rem;
@@ -924,12 +925,6 @@ position: absolute;
 	.nav-list .nav-item + .nav-item {
 		margin-left: 1rem;
 	}
-
-    .nav-list .nav-item.active .nav-link {
-        text-decoration: underline;
-        color: white;
-        font-weight: bold;
-    }
 
 	.nav-list .nav-link {
 		border-radius: 6px;
