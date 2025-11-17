@@ -25,10 +25,13 @@
     <header role="banner" class="tm-header">
         <div class="container-fluid">
             <div class="tm-header-inner">
-                <a href="#" class="tm-site-name" title="Accueil">
-                    <img src="img/logo-le-the.png" alt="Logo du site" width="60">
+                <!-- Exercice 3 : Le title du lien, s'il est présent, reprend au moins le contenu du lien. -->
+                <a href="#" class="tm-site-name" title="Le Thé : Accueil">
+                    <!-- Exercice 3 : L'attribut alt a une valeur nulle car l'image est décorative. -->
+                    <img src="img/logo-le-the.png" alt="" width="60">
                     <span class="tm-site-name-text">Le Thé</span>
                 </a>
+
                 <!-- Exercice 1 : La zone de navigation principale est implémentée dans un élément <nav>, affecté du rôle "navigation".
                             Elle contient le bouton qui permet de contrôler l'affichage du menu pour les fenêtres de taille réduite. -->
                 <nav class="navbar" id="navbar" role="navigation" aria-label="navigation principale">
@@ -78,7 +81,8 @@
                         </ul>
                         <button id="account-btn" class="account-btn" >
                             <span class="account-btn-text" aria-hidden="true">Espace privé</span>
-                            <svg viewBox="0 0 24 24" width="24" height="24">
+                            <!-- Exercice 3 : Cette icône qui ne transmet aucune information est ignorée des technologies d'assistance grâce à la propriété aria-hidden="true". -->
+                            <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true">
                                 <g stroke="none" stroke-width="1" fill="#fff" fill-rule="evenodd">
                                     <g fill-rule="nonzero">
                                         <path d="M12,12.96 C17.49,12.96 20.57,15.56 20.68,20.28 C20.69,20.75 20.32,21.14 19.85,21.15 L19.83,21.15 L19.83,21.15 C19.37,21.15 18.99,20.78 18.98,20.32 C18.89,16.51 16.61,14.66 12,14.66 C7.39,14.66 5.1,16.51 5.02,20.32 C5.01,20.78 4.63,21.15 4.17,21.15 L4.15,21.15 L4.15,21.15 C3.68,21.14 3.31,20.75 3.32,20.28 C3.43,15.56 6.51,12.96 12,12.96 Z M12,2.45 C14.6,2.45 16.71,4.57 16.71,7.17 C16.71,9.77 14.6,11.88 12,11.88 C9.4,11.88 7.29,9.76 7.29,7.16 C7.29,4.56 9.4,2.45 12,2.45 Z M12,4.15 C10.34,4.15 8.98,5.5 8.98,7.17 C8.98,8.83 10.33,10.19 12,10.19 C13.67,10.19 15.02,8.84 15.02,7.17 C15.02,5.5 13.66,4.15 12,4.15 Z" id="Combined-Shape"></path>
@@ -386,16 +390,18 @@
                         <div class="col-xs-12 col-sm-12 col-md-6 col-lg-6 col-xl-6">
                             <h2 class="tm-gold-text tm-title">Retrouvez-nous sur les réseaux sociaux</h2>
                             <ul class="links-list social-links">
-                                <li><a href="#" class="social-link-fb"><i title="Facebook"></i></a></li>
-                                <li><a href="#" class="social-link-tw"><i title="Twitter"></i></a></li>
-                                <li><a href="#" class="social-link-inst"><i title="Instagram"></i></a></li>
+                                <!-- Exercice 3 : Ces liens ont des intitulés qui sont définis par leur contenu caché par un positionnement hors écran. -->
+                                <li><a href="#" class="social-link-fb"><span class="sr-only">Facebook"></span></a></li>
+                                <li><a href="#" class="social-link-tw"><span class="sr-only">Twitter"></span></a></li>
+                                <li><a href="#" class="social-link-inst"><span class="sr-only">Instagram"></span></a></li>
                             </ul>
                         </div>
                         <div class="col-xs-12 col-sm-12 col-md-6 col-lg-6 col-xl-6">
                             <h2 class="tm-gold-text tm-title">Visitez notre salon de thé</h2>
                             <p>14 Rue du camphrier<br>
                                 76000 Rouen</p>
-                            <img src="img/salon.jpg">
+                            <!-- Exercice 3 : Cette image qui ne transmet aucune information est ignorée des technologies d'assistance grâce à un attribut alt vide. -->
+                            <img src="img/salon.jpg" alt="">
                         </div>
                     </div>
                 </div>
