@@ -12,6 +12,13 @@
 </head>
 
 <body>
+<!--  Exercice 6 : Le bandeau des cookies se trouve en premier dans le code HTML, avant même le lien d'accès rapide -->
+<div id="cookies" class="cookies">
+    <p>Nous utilisons des cookies pour vous garantir la meilleure expérience sur notre site.</p>
+    <button class="cookies-btn cookies-yes">J'accepte</button>
+    <button class="cookies-btn cookies-no">Je refuse</button>
+</div>
+
 <div id="wrapper" tabindex="-1">
     <!-- Exercice 1 : La zone de navigation par lien d'accès rapide est implémentée dans un élément <nav>, affecté du rôle "navigation".
                 Lorsque plusieurs zones de navigation existent dans la page, il est préférable de les distinguer en les nommant au moyen d'une propriété aria-label. -->
@@ -36,8 +43,10 @@
                             Elle contient le bouton qui permet de contrôler l'affichage du menu pour les fenêtres de taille réduite. -->
                 <nav class="navbar" id="navbar" role="navigation" aria-label="navigation principale">
                     <button id="toggle-menu" class="navbar-toggler" aria-expanded="false" aria-controls="tm-navbar">
+                        <!-- Le caractère spécial qui génère l'icône est ignoré des technologies d'assistance grâce à la propriété aria-hidden="true".
+                         Exercice 6 : L'intitulé du bouton est restitué par les technologies d'assistance mais rendu non visible grâce à la classe "sr-only (positionnement hors écran)" -->
                         <span aria-hidden="true">&#9776;</span>
-                        <span style="display: none;">Menu</span>
+                        <span class="sr-only">Menu</span>
                     </button>
 
                     <div class="navbar-menu" id="tm-navbar">
@@ -81,7 +90,8 @@
                             <li><a href="#">Mes informations personnelles</a></li>
                         </ul>
                         <button id="account-btn" class="account-btn" >
-                            <span class="account-btn-text" aria-hidden="true">Espace privé</span>
+                            <!--  Exercice 6 : La propriété aria-hidden="true" est supprimée afin que l'intitulé du bouton ne soit pas ignoré des technologies d'assistance. -->
+                            <span class="account-btn-text">Espace privé</span>
                             <!-- Exercice 3 : Cette icône qui ne transmet aucune information est ignorée des technologies d'assistance grâce à la propriété aria-hidden="true". -->
                             <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true">
                                 <g stroke="none" stroke-width="1" fill="#fff" fill-rule="evenodd">
@@ -370,8 +380,9 @@
                                 <li><a href="#" class="tm-text-link">Nos thés noirs</a></li>
                                 <li><a href="#" class="tm-text-link">Nos thés blancs</a></li>
                                 <li><a href="#" class="tm-text-link">Nos thés Oolong</a></li>
-                                <li><a href="#" class="tm-text-link new">Nos thés sombres</a></li>
-                                <li><a href="#" class="tm-text-link new">Le matcha</a></li>
+                                <!--  Exercice 6 : L'information "Nouveau" est transmise dans le HTML et non au moyen de CSS. -->
+                                <li><a href="#" class="tm-text-link">Nos thés sombres <span class="new">Nouveau</span></a></li>
+                                <li><a href="#" class="tm-text-link">Le matcha <span class="new">Nouveau</span></a></li>
                             </ul>
                         </div>
 
@@ -422,11 +433,6 @@
         </div>
     </footer>
 
-    <div id="cookies" class="cookies">
-        <p>Nous utilisons des cookies pour vous garantir la meilleure expérience sur notre site.</p>
-        <button class="cookies-btn cookies-yes">J'accepte</button>
-        <button class="cookies-btn cookies-no">Je refuse</button>
-    </div>
 </div>
 
 <div id="dialog-wrapper" class="dialog-wrapper" style="display: none;">
