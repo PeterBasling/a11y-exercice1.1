@@ -5,11 +5,11 @@ const pageBody = document.querySelector('body');
 function toggleAccountMenu() {
     const accountBtn = document.getElementById('account-btn');
     const accountMenu = document.getElementById('private-menu');
-
-    if (!!accountBtn && !!accountMenu) {
-        accountBtn.addEventListener('click', function () {
-            const isExpanded = accountBtn.getAttribute('aria-expanded') === 'true';
-
+    if (!!accountBtn) {
+        accountBtn.addEventListener('click', function() {
+            // ( Exercice 9, Disclosure :) La valeur de la propriété aria-expanded est mise à jour de manière synchronisée avec celle du display CSS.
+            if (accountBtn.getAttribute('aria-expanded') == 'true') {
+                accountBtn.setAttribute('aria-expanded', 'false');
             // Toggle aria-expanded
             accountBtn.setAttribute('aria-expanded', String(!isExpanded));
 
@@ -19,6 +19,11 @@ function toggleAccountMenu() {
             } else {
                 accountMenu.style.display = 'none';
             }
+            else {
+                accountBtn.setAttribute('aria-expanded', 'true');
+                accountMenu.style.display = 'block';
+            }
+
         });
     }
 }

@@ -86,12 +86,9 @@
                         </form>
                     </div>
                     <div class="account-nav">
-                        <ul id="private-menu" class="account-menu">
-                            <li><a href="#">Mes favoris</a></li>
-                            <li><a href="#">Ma liste d'envies</a></li>
-                            <li><a href="#">Mes informations personnelles</a></li>
-                        </ul>
-                        <button id="account-btn" class="account-btn" >
+                        <!--  Exercice 9 : Modèle de conception ARIA Disclosure :
+                            - Utilisation des propriétés aria-expanded et aria-controls. -->
+                        <button id="account-btn" class="account-btn" aria-expanded="false" aria-controls="private-menu">
                             <!--  Exercice 6 : La propriété aria-hidden="true" est supprimée afin que l'intitulé du bouton ne soit pas ignoré des technologies d'assistance. -->
                             <span class="account-btn-text">Espace privé</span>
                             <!-- Exercice 3 : Cette icône qui ne transmet aucune information est ignorée des technologies d'assistance grâce à la propriété aria-hidden="true". -->
@@ -103,6 +100,12 @@
                                 </g>
                             </svg>
                         </button>
+                        <!--  Exercice 9 : Ordre de tabulation. Le contenu du menu est positionné après le bouton qui gère sa visibilité dans le code source, pour garantir une logique de tabulation -->
+                        <ul id="private-menu" class="account-menu">
+                            <li><a href="#">Mes favoris</a></li>
+                            <li><a href="#">Ma liste d'envies</a></li>
+                            <li><a href="#">Mes informations personnelles</a></li>
+                        </ul>
                     </div>
                 </div>
             </div>
