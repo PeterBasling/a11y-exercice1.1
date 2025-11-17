@@ -475,14 +475,18 @@
 
 </div>
 
-<div id="dialog-wrapper" class="dialog-wrapper" style="display: none;">
+<!--  Exercice 9 : Modèle de conception ARIA Dialog :
+            - Utilisation des propriétés role, aria-modal et aria-labelledby
+            - Utilisation de l'attribut tabindex pour permettre la prise de focus sur l'élément à l'ouverture de la modale. -->
+<div id="dialog-wrapper" class="dialog-wrapper" role="dialog" aria-modal="true" aria-labelledby="dialog-title" tabindex="-1" style="display: none;">
     <button id="dialog-close-btn" class="dialog-close-btn"><span class="sr-only">Fermer</span></button>
-    <p id="dialog-title" class="dialog-title h1">Étymologie</p>
+    <!-- Exercice 2 : Au sein d'une fenêtre modale, la hiérarchie des titres reprend au début puisque l'utilisateur entre dans un nouveau contexte de la page. -->
+    <h1 id="dialog-title" class="dialog-title">Étymologie</h1>
     <p>Le sinogramme pour le mot &laquo;&nbsp;thé&nbsp;&raquo; a de nombreuses prononciations suivant les langues et dialectes :
         &laquo;&nbsp;chá&nbsp;&raquo; en mandarin et dans d'autres langues du nord et du sud-ouest de la Chine, comme le cantonais ;
         et &laquo;&nbsp;te&nbsp;&raquo; dans les langues du groupe minnan, parlées dans le <a href="https://fr.wikipedia.org/wiki/Fujian" target="_blank">Fujian</a>.
         Le mot désignant le thé dérive, dans presque toutes les langues du monde, de l'une ou l'autre de ces prononciations.</p>
-    <p>La prononciation &laquo;&nbsp;chá&nbsp;&raquo; s’est diffusée dans les régions traversées par les caravanes de la <a href="https://fr.wikipedia.org/wiki/Route_de_la_soie" target="_blank">
+    <p>La prononciation &laquo;&nbsp;chá&nbsp;&raquo; s'est diffusée dans les régions traversées par les caravanes de la <a href="https://fr.wikipedia.org/wiki/Route_de_la_soie" target="_blank">
         route de la soie</a> terrestre (Afghanistan, Russie, Asie Centrale, Turquie, Iran, Moyen Orient, Tibet, Japon). De cette prononciation dérive notamment
         le terme &laquo;&nbsp;chai&nbsp;&raquo;, très courant en Eurasie.</p>
     <p>La prononciation &laquo;&nbsp;te&nbsp;&raquo;, elle, s'est diffusée aux Pays d'Europe par la route maritime suivie par les navires Hollandais partant de la région d'Amoy,

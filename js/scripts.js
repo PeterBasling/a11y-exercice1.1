@@ -10,13 +10,6 @@ function toggleAccountMenu() {
             // ( Exercice 9, Disclosure :) La valeur de la propriété aria-expanded est mise à jour de manière synchronisée avec celle du display CSS.
             if (accountBtn.getAttribute('aria-expanded') == 'true') {
                 accountBtn.setAttribute('aria-expanded', 'false');
-            // Toggle aria-expanded
-            accountBtn.setAttribute('aria-expanded', String(!isExpanded));
-
-            // Toggle display
-            if (!isExpanded) {
-                accountMenu.style.display = 'block';
-            } else {
                 accountMenu.style.display = 'none';
             }
             else {
@@ -42,6 +35,7 @@ if(dialogCloseBtn) {
 }
 
 function closeDialog() {
+    dialogBtn.focus(); // ( Exercice 9 :) Déplace le focus sur le bouton d'ouverture de la fenêtre modale
     if (!!outsideDialog) { outsideDialog.style.display = 'none'; } // Cache l'élément permettant de détecter la sortie de focus de la modale
     dialogWrapper.style.display = 'none'; // Cache la fenêtre modale
     pageBody.classList.remove('dialogOpen'); // Supprime l'overlay
@@ -56,7 +50,7 @@ function openDialog() {
     pageBody.classList.add('dialogOpen'); // Ajoute un overlay
     dialogWrapper.style.display = 'block'; // Affiche la fenêtre modale
     if (!!outsideDialog) { outsideDialog.style.display = 'block'; } // Affiche l'élément permettant de détecter la sortie de focus de la modale
-    dialogWrapper.setAttribute('tabindex', '-1');
+    dialogWrapper.focus(); // ( Exercice 9 :) Déplace le focus sur la fenêtre modale
     dialogWrapper.focus(); // Déplace le focus sur le premier lien dans la fenêtre modale
     document.addEventListener('keyup', keyboardInteractions); // Utilisation du clavier à l'intérieur de la fenêtre modale
 
