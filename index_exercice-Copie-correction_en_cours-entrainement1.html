@@ -79,7 +79,9 @@
                     <!-- Exercice 1 : La zone de recherche est affectée du rôle "search". -->
                     <div role="search" class="search-form">
                         <form method="POST">
-                            <input type="text" class="search-field" placeholder="Rechercher sur le site">
+                            <!--  Exercice 8 : L'étiquette du champ est définie au moyen d'un attribut title.
+                                Sa valeur est identique à celle du placeholder. -->
+                            <input type="text" class="search-field" title="Rechercher sur le site" placeholder="Rechercher sur le site">
                             <input type="submit" value="" class="search-btn" title="Lancer la recherche">
                         </form>
                     </div>
@@ -313,76 +315,92 @@
                     <div id="form-catalogue-wrapper">
                         <p class="tm-form-description">Découvrez notre gamme de thés en demandant notre catalogue qui arrivera directement dans votre boîte aux lettres.</p>
 
+                        <!--  Exercice 8 : Le renvoi à l'explication du caractère "*" est fait de façon visible avant le début du formulaire. -->
+                        <p>* Champs obligatoires</p>
                         <form method="POST" class="tm-form" id="form-catalogue">
                             <div class="form-group">
-                                <span class="form-label">Nom</span>
-                                <input type="text" aria-required="true" id="nom" class="form-control">
+                                <!--  Exercice 8 : Les étiquettes des champs du formulaire sont définies au moyen d'éléments <label>, affectés d'attributs "for" dont la valeur correspond à l'id du champ.
+                                    Les indications de champs obligatoires sont faites au moyen d'astérisques dans les étiquettes.
+                                    Les propriétés aria-required sont donc non obligatoires mais sont exploitées par le script JS pour la gestion des erreurs (NE PAS LES SUPPRIMER). -->
+                                <label class="form-label" for="nom">Nom *</label>
+                                <!--  Exercice 8 : Des propriétés autocomplete sont définies sur les champs de saisie. -->
+                                <input type="text" aria-required="true" id="nom" class="form-control" aria-describedby="error-nom" autocomplete="family-name">
+                                <!--  Exercice 8 : Les erreurs de saisie sont indiquées par des textes visibles.
+                                    Ces informations sont liées aux champs au moyen de propriétés aria-describedby définies sur les champs, et dont la valeur reprend au moins l'id du message d'erreur. -->
                                 <p class="form-error" id="error-nom"></p>
                             </div>
                             <div class="form-group">
-                                <span class="form-label">Prénom</span>
-                                <input type="text" aria-required="true" id="prenom" class="form-control">
+                                <label class="form-label" for="prenom">Prénom *</label>
+                                <input type="text" aria-required="true" id="prenom" class="form-control" aria-describedby="error-prenom" autocomplete="given-name">
                                 <p class="form-error" id="error-prenom"></p>
                             </div>
                             <div class="form-group">
-                                <span class="form-label">Adresse</span>
-                                <textarea aria-required="true" id="adresse" class="form-control" autocomplete="street-address"></textarea>
+                                <label class="form-label" for="adresse">Adresse *</label>
+                                <textarea aria-required="true" id="adresse" class="form-control" aria-describedby="error-adresse" autocomplete="street-address"></textarea>
                                 <p class="form-error" id="error-adresse"></p>
                             </div>
                             <div class="form-group">
                                 <div class="row">
                                     <div class="col-xs-12 col-sm-12 col-md-6 col-lg-6 col-xl-6">
-                                        <span class="form-label">Code postal</span>
-                                        <input type="text" aria-required="true" id="zipcode" class="form-control" autocomplete="postal-code">
+                                        <label class="form-label" for="zipcode">Code postal *</label>
+                                        <input type="text" aria-required="true" id="zipcode" class="form-control" aria-describedby="error-zipcode" autocomplete="postal-code">
                                         <p class="form-error" id="error-zipcode"></p>
                                     </div>
                                     <div class="col-xs-12 col-sm-12 col-md-6 col-lg-6 col-xl-6">
-                                        <span class="form-label">Ville</span>
-                                        <input type="text" aria-required="true" id="ville" class="form-control" autocomplete="address-level2">
+                                        <label class="form-label" for="ville">Ville *</label>
+                                        <input type="text" aria-required="true" id="ville" class="form-control" aria-describedby="error-ville" autocomplete="address-level2">
                                         <p class="form-error" id="error-ville"></p>
                                     </div>
                                 </div>
                             </div>
-                            <div>
-                                <p>Je souhaite recevoir un échantillon gratuit avec mon catalogue:</p>
+                            <!--  Exercice 8 : L'ensemble des boutons radio est regroupé dans un élément <fieldset>.
+                                Le titre du regroupement est défini par l'élément <legend>. -->
+                            <fieldset>
+                                <legend>Je souhaite recevoir un échantillon gratuit avec mon catalogue:</legend>
                                 <div class="row">
                                     <div class="col-xs-12 col-sm-6 col-md-3 col-lg-6 col-xl-3">
                                         <div class="form-group">
                                             <input type="radio" id="the-vert" name="echantillon" class="form-control">
-                                            <span class="form-label">Thé vert</span>
+                                            <label class="form-label" for="the-vert">Thé vert</label>
                                         </div>
                                     </div>
                                     <div class="col-xs-12 col-sm-6 col-md-3 col-lg-6 col-xl-3">
                                         <div class="form-group">
                                             <input type="radio" id="the-noir" name="echantillon" class="form-control">
-                                            <span class="form-label">Thé noir</span>
+                                            <label class="form-label" for="the-noir">Thé noir</label>
                                         </div>
                                     </div>
                                     <div class="col-xs-12 col-sm-6 col-md-3 col-lg-6 col-xl-3">
                                         <div class="form-group">
                                             <input type="radio" id="the-blanc" name="echantillon" class="form-control">
-                                            <span class="form-label">Thé blanc</span>
+                                            <label class="form-label" for="the-blanc">Thé blanc</label>
                                         </div>
                                     </div>
                                     <div class="col-xs-12 col-sm-6 col-md-3 col-lg-6 col-xl-3">
                                         <div class="form-group">
                                             <input type="radio" id="the-aucun" name="echantillon" class="form-control">
-                                            <span class="form-label">Aucun</span>
+                                            <label class="form-label" for="the-aucun">Aucun</label>
                                         </div>
                                     </div>
                                 </div>
-                            </div>
-                            <button type="submit" class="tm-btn form-group" id="form-submit">Envoyer</button>
+                            </fieldset>
                             <div class="form-group" id="newsletter-form-group">
                                 <input type="checkbox" id="newsletter" class="form-control" checked="checked">
-                                <span class="form-label">Je souhaite également recevoir la <span lang="en">newsletter</span></span>
+                                <label class="form-label" for="newsletter">Je souhaite également recevoir la <span lang="en">newsletter</span></label>
                             </div>
                             <div class="form-group" id="email-form-group">
-                                <span class="form-label">Adresse e-mail</span>
-                                <input type="email" aria-required="true" id="email" class="form-control">
+                                <label class="form-label" for="email">Adresse e-mail *</label>
+                                <!--  Exercice 8 : Le format attendu du champ e-mail est transmis par un texte visible.
+                                    L'information est également liée au champ au moyen d'une propriété aria-describedby définie sur le champ, et dont la valeur reprend au moins l'id du texte. -->
+                                <p class="form-format" id="format-email">Format attendu : nom@domaine.com</p>
+                                <input type="email" aria-required="true" id="email" class="form-control" aria-describedby="format-email error-email note-email" autocomplete="email">
                                 <p class="form-error" id="error-email"></p>
+                                <!--  Exercice 8 : Cette information est liée au champ au moyen d'une propriété aria-describedby définie sur le champ, et dont la valeur reprend au moins l'id du texte. -->
                                 <p class="form-note" id="note-email">Nous nous engageons à ne pas communiquer votre adresse e-mail à des tiers.</p>
                             </div>
+                            <!--  Exercice 8 : Le bouton de soumission vient à la suite de tous les autres éléments du formulaire. -->
+                            <!--  Exercice 8 : La fonction du bouton est précisée au moyen d'un attribut title. -->
+                            <button type="submit" class="tm-btn form-group" id="form-submit" title="Envoyer le catalogue à cette adresse postale">Envoyer</button>
                         </form>
                     </div>
                 </div>
