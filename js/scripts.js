@@ -83,13 +83,14 @@ const menuBtn = document.getElementById('toggle-menu');
 const menuNav = document.getElementById('tm-navbar');
 if (!!menuBtn) {
     menuBtn.addEventListener('click', function() {
+        // ( Exercice 9, Ordre de tabulation :) Le menu mobile est caché au moyen de la propriété display et non top.
         if (menuBtn.getAttribute('aria-expanded') == 'true') {
             menuBtn.setAttribute('aria-expanded', 'false');
-            menuNav.style.top = '-100%';
+            menuNav.style.display = 'none';
         }
         else {
             menuBtn.setAttribute('aria-expanded', 'true');
-            menuNav.style.top = 'auto';
+            menuNav.style.display = 'block';
         }
 
     });
